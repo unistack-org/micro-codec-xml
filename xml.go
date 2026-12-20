@@ -50,8 +50,6 @@ func (c *xmlCodec) Marshal(v interface{}, opts ...codec.Option) ([]byte, error) 
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	case codec.RawMessage:
@@ -80,9 +78,6 @@ func (c *xmlCodec) Unmarshal(b []byte, v interface{}, opts ...codec.Option) erro
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = b
-		return nil
 	case *pb.Frame:
 		m.Data = b
 		return nil
